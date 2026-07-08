@@ -16,10 +16,12 @@ import Quotes from './pages/admin/Quotes.jsx';
 import Employees from './pages/admin/Employees.jsx';
 import Attendance from './pages/admin/Attendance.jsx';
 import Salary from './pages/admin/Salary.jsx';
+import AnalyticsTracker from './components/AnalyticsTracker.jsx';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <BrowserRouter>
+      <AnalyticsTracker />
       <AuthProvider>
         <Routes>
           <Route path="/" element={<App />} />
