@@ -6,7 +6,7 @@ export default function AnalyticsTracker() {
 
   // 1. Initialize Google Analytics
   useEffect(() => {
-    const gaId = import.meta.env.VITE_GA_MEASUREMENT_ID;
+    const gaId = import.meta.env.VITE_GA_MEASUREMENT_ID || 'G-DGZWE2XR72';
     if (gaId) {
       if (!document.getElementById('ga-gtag-script')) {
         const script = document.createElement('script');
@@ -26,7 +26,7 @@ export default function AnalyticsTracker() {
 
   // 2. Track page views on route changes
   useEffect(() => {
-    const gaId = import.meta.env.VITE_GA_MEASUREMENT_ID;
+    const gaId = import.meta.env.VITE_GA_MEASUREMENT_ID || 'G-DGZWE2XR72';
     if (gaId && window.gtag) {
       window.gtag('config', gaId, {
         page_path: location.pathname + location.search,
