@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- Base ---------- */
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply font-body text-brand-ink bg-white antialiased;
+    font-feature-settings: "ss01","cv02","cv11";
+  }
+  h1, h2, h3, h4 { @apply font-display tracking-tightest text-brand-navy; }
+  /* Selection styling */
+  ::selection { background: #003F72; color: #fff; }
+}
+
+/* ---------- Components ---------- */
+@layer components {
+  .container-rg { @apply mx-auto max-w-content px-5 sm:px-6 lg:px-10; }
+
+  /* Eyebrow label above section headlines */
+  .eyebrow {
+    @apply inline-block text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-orange/90;
+  }
+  .section-title {
+    @apply font-display font-semibold text-brand-navy;
+    font-size: clamp(28px, 4vw, 44px);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+  .section-sub {
+    @apply mt-3 text-base sm:text-lg text-brand-ink/70 max-w-2xl;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full font-medium text-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2;
+  }
+  .btn-primary {
+    @apply btn bg-brand-orange text-white hover:bg-[#cf6d17] focus:ring-brand-orange/40 shadow-[0_8px_22px_-10px_rgba(230,126,34,0.7)];
+  }
+  .btn-outline {
+    @apply btn border border-brand-navy text-brand-navy hover:bg-brand-navy hover:text-white focus:ring-brand-navy/30;
+  }
+  .btn-ghost {
+    @apply btn text-brand-navy hover:bg-brand-navy/5;
+  }
+
+  /* Product card backdrop — soft radial pedestal so every shot looks like one shoot */
+  .product-photo-bg {
+    background-image: radial-gradient(ellipse at 50% 60%, #ffffff 0%, #F4F6F9 65%, #ECEFF3 100%);
+  }
+
+  /* Card — minimal, hairline border, lifts on hover */
+  .card-min {
+    @apply bg-white border border-brand-line rounded-2xl transition-all duration-300;
+  }
+  .card-min:hover {
+    @apply -translate-y-1 shadow-cardHover;
+    border-color: rgba(0,63,114,0.3);
+  }
+
+  /* Trust pill */
+  .pill-green {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-brand-green/10 text-brand-green;
+  }
+  .pill-navy {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-brand-navy/10 text-brand-navy;
+  }
+}
+
+/* ---------- Utilities ---------- */
+@layer utilities {
+  .mask-fade-x {
+    -webkit-mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+            mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+  }
+}
+
+/* ---------- Reduce motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
