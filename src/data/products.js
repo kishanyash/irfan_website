@@ -7,14 +7,14 @@
  * contact info and the WhatsApp link builder.
  *
  *  WhatsApp prefill template:
- *    https://wa.me/919820257899?text=Hi%20Real%20Guard%20Safe%2C%20I%20want%20a%20quote%20for%20[MODEL]%20-%20Qty%3A%201%20-%20Location%3A%20Mumbai
+ *    https://wa.me/919867842442?text=Hi%20Real%20Guard%20Safe%2C%20I%20want%20a%20quote%20for%20[MODEL]%20-%20Qty%3A%201%20-%20Location%3A%20Mumbai
  *
- *  TODO: confirm phone number with the client. Brief says +91 98202 57899;
+ *  WhatsApp Number: +91 98678 42442;
  *        marketing collateral shows +91 80805 55580 / +91 98929 57899.
  */
 
-export const WHATSAPP_NUMBER = "919820257899"; // primary, used for wa.me/<number>
-export const PHONE_DISPLAY = "+91 98202 57899";
+export const WHATSAPP_NUMBER = "919867842442"; // primary, used for wa.me/<number>
+export const PHONE_DISPLAY = "+91 98678 42442";
 
 // Secondary numbers from the catalogue (shown in contact card)
 export const SECONDARY_PHONES = [

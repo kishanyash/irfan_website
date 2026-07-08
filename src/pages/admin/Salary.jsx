@@ -16,6 +16,7 @@ export default function Salary() {
   const [payments, setPayments] = useState({}); // employee_id -> payment row
   const [loading, setLoading] = useState(true);
   const [busyId, setBusyId] = useState(null);
+  const [selectedReceipt, setSelectedReceipt] = useState(null);
 
   const [history, setHistory] = useState([]);
   const [historyEmployee, setHistoryEmployee] = useState('');
@@ -246,7 +247,7 @@ export default function Salary() {
           </select>
         </div>
         <div className="mt-4 overflow-x-auto">
-          <table className="w-full min-w-[560px] text-sm">
+          <table className="w-full min-w-[640px] text-sm">
             <thead className="text-left text-[12px] uppercase tracking-wider text-brand-ink/55 whitespace-nowrap">
               <tr>
                 <th className="py-2 font-medium">Period</th>
@@ -254,12 +255,13 @@ export default function Salary() {
                 <th className="py-2 font-medium">Net pay</th>
                 <th className="py-2 font-medium">Status</th>
                 <th className="py-2 font-medium">Paid on</th>
+                <th className="py-2 font-medium text-right">Receipt</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-brand-line">
               {history.length === 0 && (
                 <tr>
-                  <td colSpan={5} className="py-6 text-center text-brand-ink/50">No records yet.</td>
+                  <td colSpan={6} className="py-6 text-center text-brand-ink/50">No records yet.</td>
                 </tr>
               )}
               {history.map((h) => (
@@ -273,12 +275,143 @@ export default function Salary() {
                     </span>
                   </td>
                   <td className="py-2 text-brand-ink/60">{h.paid_on || '—'}</td>
+                  <td className="py-2 text-right">
+                    {h.status === 'paid' ? (
+                      <button
+                        onClick={() => setSelectedReceipt(h)}
+                        className="text-brand-navy hover:text-brand-orange font-medium hover:underline text-[13px]"
+                      >
+                        View Receipt
+                      </button>
+                    ) : (
+                      <span className="text-brand-ink/30 text-[13px]">—</span>
+                    )}
+                  </td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
       </div>
+
+      {/* Receipt Modal */}
+      {selectedReceipt && (
+        <div className="fixed inset-0 z-50 bg-brand-navy/40 backdrop-blur-[3px] flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl relative border border-brand-line animate-rise">
+            <style>{`
+              @media print {
+                body * {
+                  visibility: hidden;
+                }
+                #receipt-print-area, #receipt-print-area * {
+                  visibility: visible;
+                }
+                #receipt-print-area {
+                  position: absolute;
+                  left: 0;
+                  top: 0;
+                  width: 100%;
+                  color: black !important;
+                }
+              }
+            `}</style>
+            
+            {/* Close Button */}
+            <button
+              onClick={() => setSelectedReceipt(null)}
+              className="absolute top-4 right-4 p-1.5 rounded-full hover:bg-brand-mist transition-colors text-brand-ink/50 hover:text-brand-navy"
+              aria-label="Close modal"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="w-5 h-5">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
+              </svg>
+            </button>
+
+            {/* Receipt Content */}
+            <div id="receipt-print-area" className="space-y-6">
+              {/* Header */}
+              <div className="text-center border-b border-brand-line pb-4">
+                <h4 className="font-display font-bold text-brand-navy text-lg tracking-wide uppercase">
+                  Real Guard Safe
+                </h4>
+                <p className="text-[10px] text-brand-ink/60 uppercase tracking-widest font-medium mt-0.5">
+                  Electronic Safes & Lockers · Mumbai
+                </p>
+                <div className="inline-flex items-center gap-1.5 mt-3 px-3 py-1 rounded-full bg-brand-green/10 text-brand-green font-semibold text-xs border border-brand-green/20">
+                  Salary Payment Receipt
+                </div>
+              </div>
+
+              {/* Details */}
+              <div className="text-sm space-y-3">
+                <div className="flex justify-between">
+                  <span className="text-brand-ink/55">Employee Name</span>
+                  <span className="font-semibold text-brand-navy">{selectedReceipt.employees?.name}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-brand-ink/55">Payment Period</span>
+                  <span className="font-medium text-brand-navy">
+                    {MONTHS[selectedReceipt.month - 1]} {selectedReceipt.year}
+                  </span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-brand-ink/55">Paid On Date</span>
+                  <span className="font-medium text-brand-navy">{selectedReceipt.paid_on || '—'}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-brand-ink/55">Payment Status</span>
+                  <span className="font-semibold text-brand-green">PAID</span>
+                </div>
+              </div>
+
+              {/* Breakdown */}
+              <div className="border-t border-b border-brand-line py-3.5 space-y-2.5 text-sm bg-brand-mist/20 px-3 rounded-2xl">
+                <div className="flex justify-between">
+                  <span className="text-brand-ink/65">Basic Monthly Salary</span>
+                  <span>₹{formatINR(selectedReceipt.base_salary)}</span>
+                </div>
+                <div className="flex justify-between text-brand-green font-medium">
+                  <span className="opacity-90">Bonus / Allowances</span>
+                  <span>+ ₹{formatINR(selectedReceipt.bonus)}</span>
+                </div>
+                <div className="flex justify-between text-red-600 font-medium">
+                  <span className="opacity-90">Deductions / Penalties</span>
+                  <span>- ₹{formatINR(selectedReceipt.deductions)}</span>
+                </div>
+                <div className="flex justify-between font-bold text-brand-navy border-t border-brand-line/50 pt-2 text-base">
+                  <span>Net Salary Paid</span>
+                  <span>₹{formatINR(selectedReceipt.net_pay)}</span>
+                </div>
+              </div>
+
+              <div className="text-center text-[11px] text-brand-ink/50 italic pt-2">
+                This is a computer-generated salary receipt.
+              </div>
+            </div>
+
+            {/* Actions */}
+            <div className="mt-6 flex gap-3">
+              <button
+                type="button"
+                onClick={() => window.print()}
+                className="btn-primary flex-1 text-sm justify-center gap-1.5"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="w-4 h-4">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M6.72 13.844 2.4 12.016a.75.75 0 0 1-.027-1.373l19.261-7.408a.75.75 0 0 1 .989.99l-7.408 19.26a.75.75 0 0 1-1.374-.028L10.156 17.28M15 9l-4.844 4.844" />
+                </svg>
+                Print / PDF
+              </button>
+              <button
+                type="button"
+                onClick={() => setSelectedReceipt(null)}
+                className="btn-outline flex-1 text-sm justify-center"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
